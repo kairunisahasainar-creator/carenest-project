@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<title>CareNest — Medicine, a little more organised</title>
+<meta name="description" content="CareNest is a student project concept for organising household medicine records, schedules and home stock.">
+<style>
+:root{--cream:#f7f5ed;--paper:#fffef9;--green:#1d4335;--green2:#355b49;--gold:#b99141;--ink:#28312c;--muted:#747b73;--line:#e7e3d8;--pale:#e7ede5;--goldp:#f2ead7;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;color:var(--green);font-weight:650;letter-spacing:-.03em;font-size:20px}.mark{height:34px;width:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:19px}.navlinks{display:flex;gap:29px;font-size:13px;color:#626b63}.navlinks a:hover{color:var(--green)}.nav-cta{border:1px solid #c9c1ad;padding:9px 16px;border-radius:3px;color:var(--green);font-size:12px;letter-spacing:.03em}
+.hero{padding:93px 0 88px;display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--gold);font-weight:700}.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,76px);line-height:1.03;letter-spacing:-.045em;color:var(--green);margin:22px 0 22px}.hero p{font-size:16px;color:#657067;max-width:490px;margin:0 0 30px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.btn{padding:13px 19px;background:var(--green);color:white;border-radius:3px;font-size:12px;letter-spacing:.04em;display:inline-block;border:1px solid var(--green);transition:.2s}.btn:hover{background:var(--green2)}.btn.secondary{background:transparent;color:var(--green);border-color:#c9c1ad}.hero-note{margin-top:24px;color:#8a8d83;font-size:11px}.visual{min-height:430px;background:#e9ede4;border-radius:3px;position:relative;display:grid;place-items:center;overflow:hidden}.sun{position:absolute;width:310px;height:310px;border:1px solid #c9d2c5;border-radius:50%;right:-75px;top:-80px}.sun:after{content:"";position:absolute;inset:28px;border:1px solid #d6ddcf;border-radius:50%}.visual-label{position:absolute;left:28px;top:26px;font-size:10px;letter-spacing:.16em;color:#7c887b;text-transform:uppercase}.mock{width:72%;background:var(--paper);padding:25px 25px 22px;box-shadow:0 18px 55px #263a2d18;transform:rotate(-2deg);position:relative}.mock-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.mock-brand{font-family:var(--serif);font-size:24px;color:var(--green)}.tiny{font-size:9px;color:var(--gold);letter-spacing:.12em}.mock h3{font-family:var(--serif);font-size:25px;font-weight:400;color:var(--green);margin:22px 0 3px}.mock-sub{font-size:10px;color:var(--muted);margin-bottom:20px}.dose{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:11px}.dose strong{font-weight:600;color:var(--green)}.tag{background:var(--pale);color:var(--green);font-size:9px;padding:4px 8px;border-radius:2px}.tag.gold{background:var(--goldp);color:#8d6b2d}.mock-foot{margin-top:17px;padding:12px;background:#f5f3eb;color:#858a80;font-size:9px;text-align:center}
+section{padding:83px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:38px}.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,47px);line-height:1.1;color:var(--green);margin:10px 0 0;letter-spacing:-.03em}.section-head p{max-width:380px;color:var(--muted);font-size:13px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--paper);border:1px solid var(--line);padding:25px;min-height:190px}.num{color:var(--gold);font-family:var(--serif);font-size:22px}.feature h3{color:var(--green);font-size:16px;margin:18px 0 8px}.feature p{font-size:12px;color:var(--muted);margin:0}
+.band{background:var(--green);color:var(--cream);padding:76px 0}.band .eyebrow{color:#d5b976}.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,49px);line-height:1.12;max-width:650px;margin:14px 0 18px}.band p{color:#d4ddd4;max-width:620px;font-size:14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:42px}.step{padding:19px 22px 10px 0;border-top:1px solid #607b6c;margin-right:20px}.step span{font-family:var(--serif);font-size:23px;color:#d5b976}.step h3{font-size:14px;font-weight:600;margin:13px 0 5px}.step p{font-size:11px;color:#c0cec2;margin:0}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:18px}.status-card{padding:28px;background:var(--paper);border:1px solid var(--line)}.status-card.future{background:#f6f0e3}.status-card h3{font-family:var(--serif);font-weight:400;color:var(--green);font-size:26px;margin:14px 0}.status-card ul{padding-left:18px;color:#697269;font-size:12px}.status-card li{margin:9px 0}.status-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);background:var(--pale);padding:6px 9px;display:inline-block}.future .status-label{background:var(--goldp);color:#876629}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.preview-copy h2{font-family:var(--serif);font-size:43px;line-height:1.12;font-weight:400;color:var(--green);margin:13px 0}.preview-copy p{font-size:13px;color:var(--muted)}.login{background:var(--paper);border:1px solid var(--line);padding:30px;max-width:420px;width:100%;margin:auto;box-shadow:0 14px 45px #28312c0c}.login .wordmark{font-family:var(--serif);font-size:24px;color:var(--green);text-align:center}.login .sub{text-align:center;color:var(--muted);font-size:10px;margin:4px 0 23px}.login label{font-size:10px;color:#687269;display:block;margin:12px 0 5px}.login input{width:100%;border:1px solid var(--line);background:#faf9f4;padding:11px;font:12px var(--sans);outline:none}.login button{width:100%;border:0;background:var(--green);color:white;padding:12px;margin-top:18px;font-size:10px;letter-spacing:.08em;cursor:pointer}.disclaimer{text-align:center;font-size:9px;color:#99998d;margin-top:12px}
+.impact{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.impact article{border-left:2px solid var(--gold);padding:5px 0 5px 20px}.impact h3{color:var(--green);font-size:15px;margin:0 0 6px}.impact p{font-size:12px;color:var(--muted);margin:0}
+footer{padding:35px 0 45px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#82877e;font-size:10px}.foot-brand{color:var(--green);font-family:var(--serif);font-size:18px}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;gap:38px;padding:65px 0}.visual{min-height:350px}.section-head{display:block}.section-head p{margin-top:17px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;row-gap:24px}.status,.preview{grid-template-columns:1fr}.impact{grid-template-columns:1fr}.band{padding:60px 0}section{padding:63px 0}footer{display:block}footer div+div{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="brand" href="#top"><span class="mark">c</span> carenest</a>
+ <div class="navlinks"><a href="#about">About</a><a href="#features">Features</a><a href="#journey">How it works</a><a href="#progress">Project status</a></div>
+ <a class="nav-cta" href="#preview">VIEW THE CONCEPT</a>
+</nav>
+<main id="top">
+<section class="hero" style="border:0">
+ <div>
+  <div class="eyebrow">A thoughtful student project · 2026</div>
+  <h1>Medicine,<br>a little more<br><em>organised.</em></h1>
+  <p>CareNest is a simple concept for keeping household medicine details, dose schedules and home-stock records together — so the small things are easier to keep track of.</p>
+  <div class="actions"><a class="btn" href="#features">Explore the idea</a><a class="btn secondary" href="#progress">See project progress</a></div>
+  <div class="hero-note">A project by Computer Science & Engineering · Government Engineering College, Kushalnagar</div>
+ </div>
+ <div class="visual">
+  <div class="visual-label">A calmer way to keep track</div><div class="sun"></div>
+  <div class="mock">
+   <div class="mock-top"><div class="mock-brand">CareNest</div><div class="tiny">HOME MEDICINE RECORD</div></div>
+   <h3>Your household, in view.</h3><div class="mock-sub">A simple overview of what you have recorded.</div>
+   <div class="dose"><span><strong>Daily medicine</strong><br><span style="color:#92968d;font-size:9px">Schedule entry · Morning</span></span><span class="tag">Planned</span></div>
+   <div class="dose"><span><strong>Vitamin supplement</strong><br><span style="color:#92968d;font-size:9px">Stock record · 12 units</span></span><span class="tag gold">Recorded</span></div>
+   <div class="dose"><span><strong>Family member</strong><br><span style="color:#92968d;font-size:9px">Household profile</span></span><span class="tag">Profile</span></div>
+   <div class="mock-foot">A visual concept — sample information only</div>
+  </div>
+ </div>
+</section>
+<section id="about">
+ <div class="section-head"><div><div class="eyebrow">01 · The idea</div><h2>Less scattered.<br>More considered.</h2></div><p>Medicine information at home can live in many places: packets, handwritten notes, phone alarms and memory. CareNest explores what it might look like to bring the records into one simple space.</p></div>
+ <div class="grid">
+  <article class="feature"><div class="num">01</div><h3>One place to record</h3><p>Keep medicine names and relevant details together instead of searching through separate notes.</p></article>
+  <article class="feature"><div class="num">02</div><h3>A clearer home stock view</h3><p>Record quantities at home and make it easier to notice when something needs checking.</p></article>
+  <article class="feature"><div class="num">03</div><h3>Schedules with intention</h3><p>Plan dose timings as part of a future reminder feature, following the user's own prescription.</p></article>
+ </div>
+</section>
+</div>
+<div class="band" id="journey"><div class="wrap">
+ <div class="eyebrow">02 · The intended journey</div><h2>From a medicine record to a more organised routine.</h2><p>The proposed workflow is deliberately straightforward. Users enter and review their own information; the system is intended to support organisation, not make medical decisions.</p>
+ <div class="steps">
+  <div class="step"><span>01</span><h3>Choose a profile</h3><p>Select or create a household member.</p></div>
+  <div class="step"><span>02</span><h3>Add medicine details</h3><p>Enter the medicine information to be recorded.</p></div>
+  <div class="step"><span>03</span><h3>Set schedule & stock</h3><p>Record intended timings and available quantity.</p></div>
+  <div class="step"><span>04</span><h3>Review your records</h3><p>View the household information in one place.</p></div>
+ </div>
+</div></div>
+<div class="wrap">
+<section id="features">
+ <div class="section-head"><div><div class="eyebrow">03 · Designed around everyday use</div><h2>Small features.<br>Useful purpose.</h2></div><p>Each planned module addresses a simple part of household medicine organisation.</p></div>
+ <div class="grid">
+  <article class="feature"><div class="num">A</div><h3>Household profiles</h3><p>Keep records associated with the person they belong to.</p></article>
+  <article class="feature"><div class="num">B</div><h3>Medicine information</h3><p>Record names and other relevant details in a structured format.</p></article>
+  <article class="feature"><div class="num">C</div><h3>Dose schedule</h3><p>Represent intended medicine timings for a future reminder service.</p></article>
+  <article class="feature"><div class="num">D</div><h3>Home stock records</h3><p>Track the quantities users choose to enter and update.</p></article>
+  <article class="feature"><div class="num">E</div><h3>Reminder notifications</h3><p>A planned capability to notify users about their saved schedules.</p></article>
+  <article class="feature"><div class="num">F</div><h3>Simple overview</h3><p>A calm interface intended to make the important information easier to find.</p></article>
+ </div>
+</section>
+<section id="progress">
+ <div class="section-head"><div><div class="eyebrow">04 · Honest project progress</div><h2>A prototype in progress.</h2></div><p>We believe a project should be clear about what can be demonstrated today and what still needs to be built.</p></div>
+ <div class="status">
+  <div class="status-card"><span class="status-label">Started / prototype</span><h3>What exists so far</h3><ul><li>Initial Flask interface work started in Replit.</li><li>CareNest front-end prototype prepared.</li><li>Early screens and concepts for household profiles and medicine / stock records.</li><li>Current front-end demonstration uses browser-local storage.</li></ul></div>
+  <div class="status-card future"><span class="status-label">Next development phase</span><h3>What remains to build</h3><ul><li>Persistent database integration (planned: SQLite).</li><li>Secure authentication and account handling.</li><li>Scheduled background reminders and notifications.</li><li>Testing, reliability checks and deployment.</li></ul></div>
+ </div>
+</section>
+<section id="preview">
+ <div class="preview">
+  <div class="preview-copy"><div class="eyebrow">05 · Interface direction</div><h2>Simple by design.<br>Clear by nature.</h2><p>This is a visual preview of the proposed sign-in experience. It is not connected to a live account system yet. Authentication is part of the future implementation work.</p></div>
+  <div class="login"><div class="wordmark">CareNest</div><div class="sub">MEDICINE & HOME STOCK</div><form id="demoForm"><label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com" autocomplete="off"><label for="password">Password</label><input id="password" type="password" placeholder="••••••••" autocomplete="off"><button type="submit">SIGN IN · PREVIEW ONLY</button></form><div class="disclaimer" id="demoNote">Demo form only. No information is sent or stored.</div></div>
+ </div>
+</section>
+<section id="impact">
+ <div class="section-head"><div><div class="eyebrow">06 · Why it matters</div><h2>A little more awareness<br>at home.</h2></div><p>The intended value is practical: clearer records, better visibility and less dependence on scattered notes.</p></div>
+ <div class="impact">
+  <article><h3>For households</h3><p>One organised view may help families keep track of the medicine information they have entered.</p></article>
+  <article><h3>For daily routines</h3><p>A future reminder feature may support users in following their own prescribed schedules.</p></article>
+  <article><h3>For stock awareness</h3><p>Recorded quantities can make it easier to notice when supplies need to be checked or replenished.</p></article>
+  <article><h3>For paper use</h3><p>A digital record could reduce separate handwritten lists; any environmental benefit depends on actual adoption.</p></article>
+ </div>
+ <p style="font-size:10px;color:#96978c;margin-top:28px">CareNest is an organisational aid only. It does not diagnose, prescribe, recommend doses or replace a healthcare professional's advice.</p>
+</section>
+</div>
+</main>
+<footer class="wrap"><div><div class="foot-brand">CareNest</div><div>Medicine Reminder & Home Stock System</div></div><div>Department of Computer Science & Engineering<br>Government Engineering College, Kushalnagar · 2026–2030</div><div>Student project concept · 2026</div></footer>
+<script>
+document.getElementById('demoForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('demoNote').textContent='This is a design preview. Login is not connected yet.';});
+</script>
+</body></html>
